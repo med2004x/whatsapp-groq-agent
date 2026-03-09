@@ -1,0 +1,13 @@
+services:
+  agent:
+    build:
+      context: .
+    env_file:
+      - .env.example
+    environment:
+      PYTHONPATH: /app/src
+    command: ["python", "run_agent.py", "run-webhook"]
+    ports:
+      - "8088:8088"
+    volumes:
+      - ./output:/app/output

@@ -1,0 +1,96 @@
+{
+  "datasets": [
+    {
+      "key": "dental_la",
+      "name": "Dental clinics in the Los Angeles area",
+      "niche": "dental clinics",
+      "geography": "Los Angeles area",
+      "description": "Structured, deduplicated public business contacts where available",
+      "json_file": "examples/sample_leads.json",
+      "leads_path": "",
+      "record_count": 2,
+      "fields": [
+        "business_name",
+        "address",
+        "phone",
+        "website",
+        "email_where_public"
+      ],
+      "coverage": {
+        "phone": 100,
+        "website": 100,
+        "email": 0
+      },
+      "pricing": {
+        "500": "$60-$90",
+        "1000": "$100-$140",
+        "full": "$160-$220"
+      },
+      "price_500": 75,
+      "price_1000": 120,
+      "price_full": 190,
+      "enabled": true
+    },
+    {
+      "key": "physio_la",
+      "name": "Physiotherapy clinics in Greater Los Angeles",
+      "niche": "physiotherapy clinics",
+      "geography": "Greater Los Angeles",
+      "description": "Local healthcare clinics for outreach campaigns",
+      "json_file": "examples/sample_leads.json",
+      "leads_path": "",
+      "record_count": 0,
+      "fields": [
+        "business_name",
+        "address",
+        "phone",
+        "website"
+      ],
+      "coverage": {
+        "phone": 82,
+        "website": 70,
+        "email": 40
+      },
+      "pricing": {
+        "500": "$70-$100",
+        "1000": "$120-$160",
+        "full": "$190-$260"
+      },
+      "price_500": 85,
+      "price_1000": 140,
+      "price_full": 220,
+      "enabled": false
+    },
+    {
+      "key": "medspa_sf",
+      "name": "Med spas in San Francisco Bay Area",
+      "niche": "med spas",
+      "geography": "San Francisco Bay Area",
+      "description": "Aesthetic and wellness clinics dataset",
+      "json_file": "examples/sample_leads.json",
+      "leads_path": "",
+      "record_count": 0,
+      "fields": [
+        "business_name",
+        "address",
+        "phone",
+        "website",
+        "instagram"
+      ],
+      "coverage": {
+        "phone": 88,
+        "website": 90,
+        "email": 55
+      },
+      "pricing": {
+        "500": "$70-$100",
+        "1000": "$120-$160",
+        "full": "$190-$260"
+      },
+      "price_500": 85,
+      "price_1000": 140,
+      "price_full": 220,
+      "enabled": false
+    }
+  ]
+}

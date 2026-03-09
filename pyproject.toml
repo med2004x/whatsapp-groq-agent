@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whatsapp-groq-agent"
+version = "0.1.0"
+description = "Standalone WhatsApp outreach agent powered by Groq"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "groq>=0.13.0",
+  "openpyxl>=3.1.5",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+]
+
+[project.scripts]
+whatsapp-groq-agent = "whatsapp_groq_agent.agent:main"
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]

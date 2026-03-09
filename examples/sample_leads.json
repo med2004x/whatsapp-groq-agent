@@ -1,0 +1,16 @@
+[
+  {
+    "name": "North Star Dental",
+    "phone": "+12135550101",
+    "city": "Los Angeles",
+    "state": "CA",
+    "source_url": "https://example.com/north-star-dental"
+  },
+  {
+    "name": "Pacific Smile Group",
+    "phone": "+12135550102",
+    "city": "Santa Monica",
+    "state": "CA",
+    "source_url": "https://example.com/pacific-smile-group"
+  }
+]
