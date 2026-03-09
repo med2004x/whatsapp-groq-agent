@@ -9,6 +9,12 @@ Standalone extraction of the WhatsApp outreach agent and Groq JSON generation fl
 - Groq-powered reply generation with deterministic fallback templates
 - Dataset sample export and sample-send flow
 
+## Diagrams
+- [Architecture](docs/diagrams/architecture.mmd)
+- [Request Flow](docs/diagrams/request-flow.mmd)
+- [Data Flow](docs/diagrams/data-flow.mmd)
+- [Full Project](docs/diagrams/full-project.mmd)
+
 ## Quick Start
 ```bash
 copy .env.example .env

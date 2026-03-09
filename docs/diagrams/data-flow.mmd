@@ -1,0 +1,13 @@
+flowchart LR
+    LeadFile --> CampaignLoader
+    CampaignLoader --> PhoneNormalizer
+    PhoneNormalizer --> ContactStore
+    ContactStore --> PromptContext
+    DatasetCatalog --> PromptContext
+    PromptFiles --> PromptContext
+    PromptContext --> GroqReply
+    GroqReply --> PolicyEnforcer
+    PolicyEnforcer --> WhatsAppSend
+    WhatsAppSend --> MessageEvents
+    MessageEvents --> MetricsOutput
+    MessageEvents --> ExportFiles

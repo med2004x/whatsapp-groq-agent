@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant Contact as WhatsApp Contact
+    participant Meta as WhatsApp Webhook
+    participant Agent as Agent Server
+    participant DB as SQLite
+    participant Groq as Groq API
+    participant Graph as WhatsApp Graph API
+
+    Contact->>Meta: Sends inbound message
+    Meta->>Agent: POST /webhook
+    Agent->>DB: Record inbound event
+    Agent->>DB: Load conversation state
+    Agent->>Groq: Generate JSON reply
+    Groq-->>Agent: Reply payload
+    Agent->>Agent: Enforce messaging policy
+    Agent->>Graph: Send outbound text or template
+    Graph-->>Agent: Provider response
+    Agent->>DB: Persist outbound event and next state
+    Agent-->>Meta: 200 OK

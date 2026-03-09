@@ -1,0 +1,11 @@
+graph TD
+    OperatorCLI --> AgentCore
+    WhatsAppWebhook --> AgentCore
+    AgentCore --> GroqClient
+    AgentCore --> SQLiteState
+    AgentCore --> DatasetCatalog
+    AgentCore --> PromptFiles
+    AgentCore --> LeadFiles
+    AgentCore --> ExportFiles
+    AgentCore --> MetricsFiles
+    AgentCore --> WhatsAppGraphAPI

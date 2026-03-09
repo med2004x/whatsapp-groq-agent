@@ -1,0 +1,66 @@
+graph TB
+    subgraph Inputs
+        CLI[CLI Commands]
+        Webhook[WhatsApp Webhook]
+        LeadJSON[Lead JSON Files]
+        Catalog[Dataset Catalog]
+        Prompt[System Prompt]
+        Env[Environment Variables]
+    end
+
+    subgraph Core
+        Config[Config Loader]
+        Campaign[Campaign Runner]
+        Inbound[Inbound Handler]
+        WebhookServer[Webhook Server]
+        Research[Dataset Research]
+        Reply[Reply Generator]
+        Policy[Policy Enforcer]
+        Export[Sample Exporter]
+        Delivery[WhatsApp Delivery Helpers]
+    end
+
+    subgraph State
+        SQLite[(SQLite Agent DB)]
+        Logs[(JSONL Logs)]
+        Metrics[(Metrics JSON)]
+        Samples[(Sample Files)]
+    end
+
+    subgraph External
+        Groq[Groq API]
+        Graph[WhatsApp Graph API]
+        SerpAPI[SerpAPI]
+        Sheets[Sheets Webhook]
+    end
+
+    CLI --> Config
+    Webhook --> WebhookServer
+    LeadJSON --> Campaign
+    Catalog --> Campaign
+    Prompt --> Reply
+    Env --> Config
+
+    Config --> Campaign
+    Config --> Inbound
+    Config --> WebhookServer
+    Campaign --> Reply
+    Inbound --> Reply
+    WebhookServer --> Inbound
+    Research --> Reply
+    Reply --> Policy
+    Policy --> Delivery
+    Campaign --> Export
+    Export --> Samples
+
+    Campaign --> SQLite
+    Inbound --> SQLite
+    WebhookServer --> SQLite
+    Delivery --> SQLite
+    Delivery --> Logs
+    Delivery --> Metrics
+
+    Reply --> Groq
+    Delivery --> Graph
+    Research --> SerpAPI
+    Export --> Sheets
